@@ -1,0 +1,10 @@
+Pitch=0,75
+Name=Testowy preset
+Reverb_Mix=0,2
+Reverb_Decay=0,7
+Reverb_Damping=0
+Ring_Frequency=0
+BitCrusher_Bits=10
+Timbre=1,0
+Echo=0,7
+Voice=Default
