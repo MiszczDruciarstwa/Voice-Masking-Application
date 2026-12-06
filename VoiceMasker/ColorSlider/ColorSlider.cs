@@ -76,6 +76,15 @@ namespace ColorSlider
     * 
     */
 
+    // Modifications:
+    /*
+     Modified version of OnMouseMove(). 
+    Added support for floating-point numbers.
+
+    // Fixed "-0" issue in DrawColorSlider()
+    */
+
+
     /// <summary>
     /// Encapsulates control that visually displays certain integer value and allows user to change it within desired range. It imitates <see cref="System.Windows.Forms.TrackBar"/> as far as mouse usage is concerned.
     /// </summary>

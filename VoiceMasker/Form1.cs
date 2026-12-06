@@ -458,7 +458,7 @@ namespace VoiceMasker
             VoiceSettings.Controls.Add(new Label()
             {
                 Top = 420,
-                Text = "Tłumienie",
+                Text = "Tłumienie wysokich tonów",
                 AutoSize = true,
                 ForeColor = Font_Color,
                 Font = new Font(Font_Name, 12)

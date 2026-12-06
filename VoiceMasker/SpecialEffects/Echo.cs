@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace VoiceMasker.SpecialEffects
 {
-    public class Echo
+    public sealed class Echo
     {
         private readonly float[] delayBuffer;
         public float FeedBack = 0.0f;
@@ -18,6 +18,11 @@ namespace VoiceMasker.SpecialEffects
             BufferSize = bufferSize;
             delayBuffer = new float[bufferSize];
         }
+
+        /// <summary>
+        /// Applies echo to audio span
+        /// </summary>
+        /// <param name="audioSpan">Samples</param>
         public void Process(Span<float> audioSpan)
         {
             if (FeedBack == 0.0f) 

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
  */
 namespace VoiceMasker.SpecialEffects
 {
-    public class Reverb
+    public sealed class Reverb
     {
         private readonly float[] delayBuffer;
         private int delayIndex;
@@ -16,7 +16,7 @@ namespace VoiceMasker.SpecialEffects
 
         public float Mix { get; set; } = 0.0f;       // 0.0 (dry), 1.0 (wet)
         public float Decay { get; set; } = 0.0f;     // feedback
-        public float Damping { get; set; } = 0.0f; // Tłumienie wysokich tonów (0.0 = brak, 1.0 = maks)
+        public float Damping { get; set; } = 0.0f; // damping 
         public Reverb(int delayMilliseconds = 80, int sampleRate = 48000)
         {
             int bufferSize = (int)(sampleRate * (delayMilliseconds / 1000.0f));

@@ -1,6 +1,6 @@
 ﻿namespace VoiceMasker.SpecialEffects
 {
-    public class BitCrusher
+    public sealed class BitCrusher
     {
         private int targetBits = 0;
 

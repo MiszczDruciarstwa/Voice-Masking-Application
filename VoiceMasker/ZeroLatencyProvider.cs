@@ -11,7 +11,7 @@ namespace VoiceMasker
     /// <summary>
     /// Provides memory isolation and prevents artifacts
     /// </summary>
-    public class ZeroLatencyProvider : IWaveProvider
+    public sealed class ZeroLatencyProvider : IWaveProvider
     {
         private const int MaxBufferSize = 65536;
         private const int BufferMask = MaxBufferSize - 1;
@@ -97,6 +97,6 @@ namespace VoiceMasker
         /// Returns last processed buffer
         /// </summary>
         /// <returns>Buffer</returns>
-        public byte[] GetLastProcessedBuffer() => lastProcessedBuffer;
+        //public byte[] GetLastProcessedBuffer() => lastProcessedBuffer;
     }
 }

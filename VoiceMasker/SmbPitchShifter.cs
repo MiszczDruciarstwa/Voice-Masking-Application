@@ -10,7 +10,7 @@ using System.Diagnostics;
 
 namespace VoiceMasker
 {
-    public class SmbPitchShifter
+    public sealed class SmbPitchShifter
     {
         private const int MAX_FRAME_LENGTH = 16000;
 
@@ -211,6 +211,9 @@ namespace VoiceMasker
             }
         }
 
+        /// <summary>
+        /// Timbre shift factor
+        /// </summary>
         public float timbreShift = 0.0f;
 
         /// <summary>

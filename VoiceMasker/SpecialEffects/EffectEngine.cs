@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace VoiceMasker.SpecialEffects
 {
-    public class EffectEngine
+    public sealed class EffectEngine
     {
         public readonly Reverb reverb;
         public readonly RingModulator ringModulator;

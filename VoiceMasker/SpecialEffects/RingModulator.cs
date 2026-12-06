@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace VoiceMasker.SpecialEffects
 {
-    public class RingModulator
+    public sealed class RingModulator
     {
         private double phase = 0.0;
         private double currentCarrierFreq = 100.0;
