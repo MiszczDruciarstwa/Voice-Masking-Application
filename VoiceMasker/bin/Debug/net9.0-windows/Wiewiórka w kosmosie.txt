@@ -1,0 +1,5 @@
+Pitch=1.75
+Name=Wiewiórka w kosmosie
+Reverb_Mix=0.54
+Reverb_Decay=0.70
+Reverb_Damping=0.30
