@@ -60,7 +60,7 @@ namespace VoiceMasker
         /// <summary>
         /// Temporary magnitude array
         /// </summary>
-        private float[] tempMagnBuffer;
+        private readonly float[] tempMagnBuffer;
 
         /// <summary>
         /// Main iterator
@@ -73,7 +73,7 @@ namespace VoiceMasker
         /// <summary>
         /// Array of precalculated windows
         /// </summary>
-        double[] WindowBuffer = new double[MAX_FRAME_LENGTH];
+        readonly double[] WindowBuffer = new double[MAX_FRAME_LENGTH];
         private long FFTFrameSize { get; set; }
         #pragma warning disable
         public SmbPitchShifter(long fftFrameSize)
@@ -85,14 +85,16 @@ namespace VoiceMasker
                 double window = -.5 * Math.Cos(2.0 * Math.PI * (double)k / (double)fftFrameSize) + .5;
                 WindowBuffer[k] = window;
             }
+
+            tempMagnBuffer = new float[fftFrameSize/2 + 1];
         }
-        #pragma warning restore
+#pragma warning restore
         /// <summary>
         /// Changes pitch of samples
         /// </summary>
         /// <param name="pitchShift">Pitch shift factor (0.5 - 2.0)</param>
         /// <param name="numSampsToProcess">Count of samples</param>
-        /// <param name="fftFrameSize">STFT frame size</param>
+        /// <param name="formantShift">Formant shift factor</param>
         /// <param name="osamp">Oversampling factor</param>
         /// <param name="sampleRate">Sample rate</param>
         /// <param name="data">Samples span</param>
@@ -223,12 +225,6 @@ namespace VoiceMasker
         /// <param name="formantShift">Formant shift factor</param>
         private void ShiftFormants(long fftFrameSize2, float formantShift)
         {
-            if (tempMagnBuffer == null ||
-                tempMagnBuffer.Length < fftFrameSize2 + 1)
-            {
-                tempMagnBuffer = new float[fftFrameSize2 + 1];
-            }
-
             Array.Copy(gAnaMagn, tempMagnBuffer, (int)(fftFrameSize2 + 1));
             Array.Clear(gAnaMagn, 0, (int)(fftFrameSize2 + 1));
 
@@ -243,16 +239,14 @@ namespace VoiceMasker
                 double normalizedBin = (double)k / fftFrameSize2;
 
                 // mcadams warp
-                double nonLinearBin = Math.Pow(normalizedBin, warpPower);
-
                 // target bin
-                double targetBinRaw = nonLinearBin * fftFrameSize2 
-                    * formantShift;
+                double targetBin = Math.Pow(normalizedBin, warpPower)
+                    * fftFrameSize2 * formantShift;
 
-                long idxLeft = (long)Math.Floor(targetBinRaw);
+                long idxLeft = (long)Math.Floor(targetBin);
                 long idxRight = idxLeft + 1;
 
-                float fraction = (float)(targetBinRaw - idxLeft);
+                float fraction = (float)(targetBin - idxLeft);
 
                 // Smooths out unwanted deformations
                 if (idxLeft >= 0 && idxLeft <= fftFrameSize2)
@@ -265,8 +259,6 @@ namespace VoiceMasker
                     gAnaMagn[idxRight] += magnitude * fraction;
                 }
             }
-
-            
         }
 
         /// <summary>
@@ -441,6 +433,7 @@ namespace VoiceMasker
                     fftBuffer[num3 + 1] = num4;
                 }
             }
+
             long num5 = (long)(Math.Log(fftFrameSize) / Math.Log(2.0) + 0.5);
             long num6 = 0L; long num7 = 2L;
             for (; num6 < num5; num6++)
@@ -469,6 +462,58 @@ namespace VoiceMasker
                 }
             }
         }
+
+        /*public static void ShortTimeFourierTransform(
+            Span<float> fftBuffer,
+            long fftFrameSize,
+            long sign)
+        {
+            for (int num = 2; num < 2 * fftFrameSize - 2; num += 2)
+            {
+                int num2 = 2; int num3 = 0;
+                while (num2 < 2 * fftFrameSize)
+                {
+                    if ((num & num2) != 0L) num3++;
+                    num3 <<= 1; num2 <<= 1;
+                }
+                if (num < num3)
+                {
+                    float num4 = fftBuffer[num];
+                    fftBuffer[num] = fftBuffer[num3];
+                    fftBuffer[num3] = num4;
+                    num4 = fftBuffer[num + 1];
+                    fftBuffer[num + 1] = fftBuffer[num3 + 1];
+                    fftBuffer[num3 + 1] = num4;
+                }
+            }
+            int num5 = (int)(Math.Log(fftFrameSize) / Math.Log(2.0) + 0.5);
+            int num6 = 0; int num7 = 2;
+            for (; num6 < num5; num6++)
+            {
+                num7 <<= 1;
+                int num8 = num7 >> 1;
+                float num9 = 1f; float num10 = 0f;
+                float num11 = MathF.PI / (float)(num8 >> 1);
+                float num12 = (float)Math.Cos(num11);
+                float num13 = (float)((double)sign * Math.Sin(num11));
+                for (int num3 = 0; num3 < num8; num3 += 2)
+                {
+                    float num14;
+                    for (int num = num3; num < 2 * fftFrameSize; num += num7)
+                    {
+                        num14 = fftBuffer[num + num8] * num9 - fftBuffer[num + num8 + 1] * num10;
+                        float num15 = fftBuffer[num + num8] * num10 + fftBuffer[num + num8 + 1] * num9;
+                        fftBuffer[num + num8] = fftBuffer[num] - num14;
+                        fftBuffer[num + num8 + 1] = fftBuffer[num + 1] - num15;
+                        fftBuffer[num] += num14;
+                        fftBuffer[num + 1] += num15;
+                    }
+                    num14 = num9 * num12 - num10 * num13;
+                    num10 = num9 * num13 + num10 * num12;
+                    num9 = num14;
+                }
+            }
+        }*/
 
         /*public void ResetBuffers()
         {

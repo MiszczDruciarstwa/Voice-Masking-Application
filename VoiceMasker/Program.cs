@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace VoiceMasker
 {
-    //  YellowDogMan.RRNoise.NET
+    //  YellowDogMan.RNNoise.NET
     //  https://github.com/Yellow-Dog-Man/RNNoise.Net
     //  18.10.2026
 

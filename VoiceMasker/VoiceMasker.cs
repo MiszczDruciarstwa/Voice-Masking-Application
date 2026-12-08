@@ -13,7 +13,7 @@ using VoiceMasker.SpecialEffects;
 
 namespace VoiceMasker
 {
-    public class VoiceMasker
+    public sealed class VoiceMasker
     {
         WasapiCapture waveIn;
         WasapiOut waveOut;

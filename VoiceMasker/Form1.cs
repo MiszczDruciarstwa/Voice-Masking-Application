@@ -21,17 +21,18 @@ namespace VoiceMasker
         private const int DeviceButtonWidth = 380;
         public Form1()
         {
-            DarkMode = true;
+            DarkMode = false;
+            this.Width = LowestSize.Width;
             InitializeComponent();
             if (!DarkMode)
             {
-                this.BackColor = Color.White;
-                Settings_Background = Color.FromArgb(200, 200, 255);
-                Font_Color = Color.Black;
-                Button_MouseHoverColor = Color.FromArgb(70, 70, 255);
-                MicrophoneTestColor = Color.FromArgb(255, 70, 70);
+                this.BackColor = Color.FromArgb(243, 243, 243);
+                Settings_Background = Color.FromArgb(232, 236, 242);
+                Font_Color = Color.FromArgb(28, 28, 30);                  
+                Button_MouseHoverColor = Color.FromArgb(0, 103, 192);     
+                MicrophoneTestColor = Color.FromArgb(216, 59, 1);
             }
-
+            
             #region Presets Directory
             // Checks if preset directory exists
             if (!Directory.Exists(PresetFolderPath))
@@ -405,7 +406,8 @@ namespace VoiceMasker
             EchoFeedBackSlider = CreateSlider(0m, 1m, 0.02m);
 
             EchoFeedBackSlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetEcho_Feedback((float)EchoFeedBackSlider.Value);
+                voiceMasker.effectEngine.SetEcho_Feedback(
+                    (float)EchoFeedBackSlider.Value);
             };
 
             VoiceSettings.Controls.Add(EchoFeedBackSlider);
@@ -433,7 +435,8 @@ namespace VoiceMasker
             ReverbMixSlider = CreateSlider(0m, 1m, 0.02m);
 
             ReverbMixSlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetReverb_Mix((float)ReverbMixSlider.Value);
+                voiceMasker.effectEngine.SetReverb_Mix(
+                    (float)ReverbMixSlider.Value);
             };
 
             VoiceSettings.Controls.Add(ReverbMixSlider);
@@ -450,7 +453,8 @@ namespace VoiceMasker
             ReverbDecaySlider = CreateSlider(0m, 1m, 0.02m);
 
             ReverbDecaySlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetReverb_Decay((float)ReverbDecaySlider.Value);
+                voiceMasker.effectEngine.SetReverb_Decay(
+                    (float)ReverbDecaySlider.Value);
             };
 
             VoiceSettings.Controls.Add(ReverbDecaySlider);
@@ -467,7 +471,8 @@ namespace VoiceMasker
             ReverbDampingSlider = CreateSlider(0m, 1m, 0.02m);
 
             ReverbDampingSlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetReverb_Damping((float)ReverbDampingSlider.Value);
+                voiceMasker.effectEngine.SetReverb_Damping(
+                    (float)ReverbDampingSlider.Value);
             };
 
             VoiceSettings.Controls.Add(ReverbDampingSlider);
@@ -495,7 +500,8 @@ namespace VoiceMasker
             RingModulationSlider = CreateSlider(0m, 100m, 2m);
 
             RingModulationSlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetRingFrequency((float)RingModulationSlider.Value);
+                voiceMasker.effectEngine.SetRingFrequency(
+                    (float)RingModulationSlider.Value);
             };
 
             VoiceSettings.Controls.Add(RingModulationSlider);
@@ -542,7 +548,8 @@ namespace VoiceMasker
             };
 
             BitCrusherSlider.ValueChanged += (s, e) => {
-                voiceMasker.effectEngine.SetBits((int)BitCrusherSlider.Value);
+                voiceMasker.effectEngine.SetBits(
+                    (int)BitCrusherSlider.Value);
             };
 
             VoiceSettings.Controls.Add(BitCrusherSlider);
@@ -561,7 +568,7 @@ namespace VoiceMasker
             this.DoubleBuffered = true;
             this.MinimumSize = LowestSize;
             this.Resize += OnResize;
-
+            OnResize(EventArgs.Empty);
             //Registering Windows + Shift + D shortcut
             RegisterHotKey(this.Handle, 0, MOD_WIN | MOD_SHIFT, (uint)Keys.D);
 

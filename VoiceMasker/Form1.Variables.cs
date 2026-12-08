@@ -79,7 +79,7 @@ namespace VoiceMasker
         #endregion
 
         #region Form Variables
-        public readonly Color Settings_Background = Color.FromArgb(45, 45, 45);
+        public Color Settings_Background = Color.FromArgb(45, 45, 45);
 
         /// <summary>
         /// Font name
@@ -95,7 +95,7 @@ namespace VoiceMasker
         /// Sets color of button when cursor enters button
         /// </summary>
         public Color Button_MouseHoverColor = Color.FromArgb(70, 70, 70);
-        public Color MicrophoneTestColor = Color.FromArgb(70, 70, 255); //Color.FromArgb(255, 70, 70);
+        public Color MicrophoneTestColor = Color.FromArgb(70, 70, 255);
 
         /// <summary>
         /// Button font
@@ -105,7 +105,7 @@ namespace VoiceMasker
         /// <summary>
         /// Sets the lowest allowed size (width, height) of window
         /// </summary>
-        private readonly Size LowestSize = new Size(1000, 450);
+        private readonly Size LowestSize = new Size(1050, 450);
 
         /// <summary>
         /// Result of initialization
