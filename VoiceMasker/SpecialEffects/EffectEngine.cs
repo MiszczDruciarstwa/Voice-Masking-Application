@@ -23,6 +23,16 @@ namespace VoiceMasker.SpecialEffects
             CurrentVoice = new DefaultVoice();
         }
 
+        public EffectEngine(int samplerate)
+        {
+            SampleRate = samplerate;
+            reverb = new();
+            ringModulator = new(SampleRate);
+            bitCrusher = new();
+            echo = new Echo();
+            CurrentVoice = new DefaultVoice();  
+        }
+
         /// <summary>
         /// Applies effects to audio
         /// </summary>

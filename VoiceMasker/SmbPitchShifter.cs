@@ -463,58 +463,6 @@ namespace VoiceMasker
             }
         }
 
-        /*public static void ShortTimeFourierTransform(
-            Span<float> fftBuffer,
-            long fftFrameSize,
-            long sign)
-        {
-            for (int num = 2; num < 2 * fftFrameSize - 2; num += 2)
-            {
-                int num2 = 2; int num3 = 0;
-                while (num2 < 2 * fftFrameSize)
-                {
-                    if ((num & num2) != 0L) num3++;
-                    num3 <<= 1; num2 <<= 1;
-                }
-                if (num < num3)
-                {
-                    float num4 = fftBuffer[num];
-                    fftBuffer[num] = fftBuffer[num3];
-                    fftBuffer[num3] = num4;
-                    num4 = fftBuffer[num + 1];
-                    fftBuffer[num + 1] = fftBuffer[num3 + 1];
-                    fftBuffer[num3 + 1] = num4;
-                }
-            }
-            int num5 = (int)(Math.Log(fftFrameSize) / Math.Log(2.0) + 0.5);
-            int num6 = 0; int num7 = 2;
-            for (; num6 < num5; num6++)
-            {
-                num7 <<= 1;
-                int num8 = num7 >> 1;
-                float num9 = 1f; float num10 = 0f;
-                float num11 = MathF.PI / (float)(num8 >> 1);
-                float num12 = (float)Math.Cos(num11);
-                float num13 = (float)((double)sign * Math.Sin(num11));
-                for (int num3 = 0; num3 < num8; num3 += 2)
-                {
-                    float num14;
-                    for (int num = num3; num < 2 * fftFrameSize; num += num7)
-                    {
-                        num14 = fftBuffer[num + num8] * num9 - fftBuffer[num + num8 + 1] * num10;
-                        float num15 = fftBuffer[num + num8] * num10 + fftBuffer[num + num8 + 1] * num9;
-                        fftBuffer[num + num8] = fftBuffer[num] - num14;
-                        fftBuffer[num + num8 + 1] = fftBuffer[num + 1] - num15;
-                        fftBuffer[num] += num14;
-                        fftBuffer[num + 1] += num15;
-                    }
-                    num14 = num9 * num12 - num10 * num13;
-                    num10 = num9 * num13 + num10 * num12;
-                    num9 = num14;
-                }
-            }
-        }*/
-
         /*public void ResetBuffers()
         {
             gRover = 0;

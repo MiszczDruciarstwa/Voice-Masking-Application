@@ -105,7 +105,7 @@ namespace VoiceMasker
                 }
                 if (device.FriendlyName == deviceName)
                 {
-                    voiceMasker.SetMicrophoneTestOutputDevice(device);
+                    voiceMasker.SetMicTestDevice(device);
                     SetOutputDeviceName(device);
                     return;
                 }
@@ -120,7 +120,7 @@ namespace VoiceMasker
         private void SetDefaultOutput()
         {
             MMDevice device = GetDefaultOutputDevice();
-            voiceMasker.SetMicrophoneTestOutputDevice(device);
+            voiceMasker.SetMicTestDevice(device);
             SetOutputDeviceName(device);
         }
     }

@@ -1,4 +1,4 @@
-Pitch=1.5
+Pitch=2.0
 Name=Żeński
 Reverb_Mix=0
 Reverb_Decay=0
@@ -6,3 +6,5 @@ Reverb_Damping=0
 Ring_Frequency=0
 BitCrusher_Bits=0
 Timbre=0
+Echo=0
+Voice=Default

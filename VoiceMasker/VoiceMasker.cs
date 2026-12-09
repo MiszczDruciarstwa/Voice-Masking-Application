@@ -25,7 +25,7 @@ namespace VoiceMasker
         public MMDevice? InputDevice { get; private set; }
 
         /// <summary>
-        /// Current output device
+        /// Current output device used during microphone test
         /// </summary>
         public MMDevice? OutputDevice { get; private set; }
 
@@ -126,6 +126,7 @@ namespace VoiceMasker
         {
             if (e.BytesRecorded == 0) return;
 
+            // Conversion from byte to float
             Span<byte> validBytes = e.Buffer.AsSpan(0, e.BytesRecorded);
             Span<float> audioSpan = MemoryMarshal.Cast<byte, float>(validBytes);
 
@@ -137,8 +138,9 @@ namespace VoiceMasker
             
             float targetEffectiveFormant = 0.58f;
 
-            float formantShift = Math.Clamp(targetEffectiveFormant / PitchShiftFactor, 0.35f, 0.95f /*1.35*/);
+            float formantShift = Math.Clamp(targetEffectiveFormant / PitchShiftFactor, 0.35f, 0.95f);
 
+            // Processing audio
             pitchShifter.PitchShift(
                 pitchShift: PitchShiftFactor,
                 numSampsToProcess: audioSpan.Length,
@@ -150,25 +152,10 @@ namespace VoiceMasker
 
             effectEngine.Process(audioSpan);
 
+            // Writing to output buffer
             waveProvider.WriteAndProcess(e.Buffer, e.BytesRecorded);
         }
 
-        [Obsolete("This method is deprecated, " +
-            "use SetMicTestDevice instead")]
-        /// <summary>
-        /// Sets output device used during microphone test
-        /// </summary>
-        /// <param name="device">Device</param>
-        public void SetMicrophoneTestOutputDevice(MMDevice device)
-        {
-            OutputDevice = device;
-            if (Microphone_Test)
-            {
-                ChangeOutputDevice(OutputDevice);
-            }
-        }
-
-        
         /// <summary>
         /// Sets output device used during microphone test
         /// </summary>
@@ -241,6 +228,10 @@ namespace VoiceMasker
             }
         }
 
+        /// <summary>
+        /// Sets current input device
+        /// </summary>
+        /// <param name="targetDevice">Traget device</param>
         public void SetInputDevice(MMDevice targetDevice)
         {
             InputDevice = targetDevice;

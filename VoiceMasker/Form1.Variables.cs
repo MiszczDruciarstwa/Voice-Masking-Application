@@ -25,6 +25,8 @@ namespace VoiceMasker
         #region Controls
         public readonly VoiceMasker voiceMasker;
 
+        public Button DropDownOutput;
+        public Button DropDownInput;
         private ContextMenuStrip InputDevices;
         private ContextMenuStrip OutputDevices;
         private ContextMenuStrip PresetMenu;
@@ -72,10 +74,6 @@ namespace VoiceMasker
         public ColorSlider.ColorSlider BitCrusherSlider;
 
         public ColorSlider.ColorSlider TimbreSlider;
-
-        public Button DropDownOutput;
-        private Button button1;
-        public Button DropDownInput;
         #endregion
 
         #region Form Variables

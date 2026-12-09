@@ -49,10 +49,10 @@ namespace VoiceMasker
         }
 
         /// <summary>
-        /// Checks 
+        /// Checks device state
         /// </summary>
-        /// <param name="device"></param>
-        /// <returns></returns>
+        /// <param name="device">MMDevice</param>
+        /// <returns>false if not ready, otherwise true</returns>
         private bool CheckDeviceState(MMDevice device)
         {
             if (device.State == DeviceState.NotPresent)
@@ -109,20 +109,5 @@ namespace VoiceMasker
             Button btn = (Button)sender;
             InputDevices.Show(btn, new Point(0, btn.Height));
         }
-
-        /*private string CreateDeviceText(string start, MMDevice device)
-        {
-            string result = start + device.FriendlyName;
-            using Graphics g = this.CreateGraphics();
-            int textlength = (int)g.MeasureString(result, ButtonFont).Width;
-            if(textlength > DeviceButtonWidth)
-            {
-                int charwidth = (int)g.MeasureString("A", ButtonFont).Width;
-                int maxchars = textlength / charwidth;
-                string output = result[..maxchars] + "...";
-                return output;
-            }
-            return result;
-        }*/
     }
 }

@@ -86,73 +86,13 @@ namespace VoiceMasker
             decimal pitch = decimal.Parse(lines[0].Split('=')[1]);
 
             string name = lines[1].Split('=')[1];
-
-            if(lines.Length == 2)
-            {
-                return new VoicePreset(name, pitch);
-            }
-
             decimal reverb_mix = decimal.Parse(lines[2].Split('=')[1]);
             decimal reverb_decay = decimal.Parse(lines[3].Split('=')[1]);
             decimal reverb_damping = decimal.Parse(lines[4].Split('=')[1]);
-
-            if (lines.Length == 5) 
-            {
-                return new VoicePreset(name,
-                    pitch,
-                    reverb_mix: reverb_mix,
-                    reverb_decay: reverb_decay,
-                    reverb_damping: reverb_damping
-                );
-            }
-
             decimal ring_freq = decimal.Parse(lines[5].Split('=')[1]);
             decimal bits = decimal.Parse(lines[6].Split('=')[1]);
-
-            if(lines.Length == 7)
-            {
-                return new VoicePreset(name,
-                pitch,
-                reverb_mix: reverb_mix,
-                reverb_decay: reverb_decay,
-                reverb_damping: reverb_damping,
-                ring_freq: ring_freq,
-                bit_Crush: bits
-                );
-            }
-
             decimal timbre = decimal.Parse(lines[7].Split('=')[1]);
-
-            if (lines.Length == 8)
-            {
-                return new VoicePreset(name,
-                pitch,
-                reverb_mix: reverb_mix,
-                reverb_decay: reverb_decay,
-                reverb_damping: reverb_damping,
-                ring_freq: ring_freq,
-                bit_Crush: bits,
-                timbre: timbre
-            );
-            }
-
-
             decimal echo = decimal.Parse(lines[8].Split('=')[1]);
-
-            if (lines.Length == 9)
-            {
-                return new VoicePreset(name,
-                pitch,
-                reverb_mix: reverb_mix,
-                reverb_decay: reverb_decay,
-                reverb_damping: reverb_damping,
-                ring_freq: ring_freq,
-                bit_Crush: bits,
-                timbre: timbre,
-                echo: echo
-                );
-            }
-
             string voice = lines[9].Split('=')[1];
 
             VoicePreset preset = new VoicePreset(name,

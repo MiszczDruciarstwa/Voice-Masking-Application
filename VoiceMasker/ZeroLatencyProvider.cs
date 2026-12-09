@@ -92,11 +92,5 @@ namespace VoiceMasker
 
             return count;
         }
-
-        /// <summary>
-        /// Returns last processed buffer
-        /// </summary>
-        /// <returns>Buffer</returns>
-        //public byte[] GetLastProcessedBuffer() => lastProcessedBuffer;
     }
 }

@@ -21,7 +21,7 @@ namespace VoiceMasker
         private const int DeviceButtonWidth = 380;
         public Form1()
         {
-            DarkMode = false;
+            DarkMode = true;
             this.Width = LowestSize.Width;
             InitializeComponent();
             if (!DarkMode)
@@ -42,7 +42,7 @@ namespace VoiceMasker
                 // Default presets
                 VoicePreset man = new VoicePreset("Męski", 0.75m, timbre: 2.0m);
                 man.ToFile();
-                VoicePreset woman = new VoicePreset("Żeński", 1.75m);
+                VoicePreset woman = new VoicePreset("Żeński", 2.0m);
                 woman.ToFile();
             }
 
@@ -144,8 +144,8 @@ namespace VoiceMasker
 
             OutputDevices = new() { AutoSize = true };
             PrepareOutputDevices();
-            LoadOutputDevice();
             OutputDevices.Hide();
+            LoadOutputDevice();
             #endregion
 
             #region SavePreset
@@ -296,7 +296,6 @@ namespace VoiceMasker
                     MicrophoneTest.Text = "Test mikrofonu";
                     MicrophoneTest.BackColor = this.BackColor;
                     voiceMasker.EndMicrophoneTest();
-                    //Debug.WriteLine("Zakończenie testu mikrofonu");
                 }
                 else if(!voiceMasker.Microphone_Test)
                 {
@@ -304,7 +303,6 @@ namespace VoiceMasker
                     MicrophoneTest.Text = "Zakończ test";
                     MicrophoneTest.BackColor = MicrophoneTestColor;
                     voiceMasker.StartMicrophoneTest();
-                    //Debug.WriteLine("Rozpoczęcie testu mikrofonu");
                 }
             };
 

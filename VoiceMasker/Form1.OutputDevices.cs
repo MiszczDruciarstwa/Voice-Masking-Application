@@ -11,6 +11,10 @@ namespace VoiceMasker
     public class A { }
     public partial class Form1
     {
+        /// <summary>
+        /// Searches for active output devices
+        /// </summary>
+        /// <exception cref="NullReferenceException"></exception>
         private void PrepareOutputDevices()
         {
             if (OutputDevices == null)

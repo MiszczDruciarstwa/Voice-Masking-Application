@@ -90,9 +90,6 @@ namespace VoiceMasker
                 }
                 return;
             }
-
-            
-
             DialogResult = DialogResult.OK;
         }
 
