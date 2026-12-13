@@ -17,22 +17,19 @@ namespace VoiceMasker
         private const int BufferMask = MaxBufferSize - 1;
 
         private readonly byte[] circularBuffer = new byte[MaxBufferSize];
+        private byte[] inputCopyBuffer = new byte[MaxBufferSize];
 
-        private readonly byte[] inputCopyBuffer = new byte[MaxBufferSize];
-
-        // Buffer for WaveWriter 
         private byte[] lastProcessedBuffer = Array.Empty<byte>();
-
         private int writePtr = 0;
         private int readPtr = 0;
-
         public WaveFormat WaveFormat { get; private set; }
-
         public ZeroLatencyProvider(WaveFormat format)
         {
             WaveFormat = format;
         }
-        
+
+        const int MaxQueueBytes = 6144;
+
         /// <summary>
         /// Writes data to output buffer
         /// </summary>
@@ -41,9 +38,7 @@ namespace VoiceMasker
         public void WriteAndProcess(byte[] buffer, int count)
         {
             Buffer.BlockCopy(buffer, 0, inputCopyBuffer, 0, count);
-            byte[] processed = inputCopyBuffer;
-
-            const int MaxQueueBytes = 6144;
+            ref byte[] processed = ref inputCopyBuffer;
 
             int writePos = Volatile.Read(ref writePtr);
             int readPos = Volatile.Read(ref readPtr);
@@ -53,10 +48,7 @@ namespace VoiceMasker
             if (currentBuffered > MaxQueueBytes)
             {
                 int newReadPos = (writePos - (MaxQueueBytes / 2) + MaxBufferSize) & BufferMask;
-
-                // Prevents from artifacts
-                newReadPos &= ~3; // if stereo newReadPos &= ~3 / mono 1;
-
+                newReadPos &= ~3;
                 Volatile.Write(ref readPtr, newReadPos);
             }
 
@@ -66,14 +58,11 @@ namespace VoiceMasker
                 writePos = (writePos + 1) & BufferMask;
             }
 
-            // new pointer for playback
             Volatile.Write(ref writePtr, writePos);
 
             if (lastProcessedBuffer.Length < count) lastProcessedBuffer = new byte[count];
             Buffer.BlockCopy(processed, 0, lastProcessedBuffer, 0, count);
         }
-
-
         int IWaveProvider.Read(byte[] buffer, int offset, int count)
         {
             int availableBytes = (writePtr - readPtr + MaxBufferSize) & BufferMask;
@@ -89,7 +78,6 @@ namespace VoiceMasker
             {
                 Array.Clear(buffer, offset + bytesToRead, count - bytesToRead);
             }
-
             return count;
         }
     }

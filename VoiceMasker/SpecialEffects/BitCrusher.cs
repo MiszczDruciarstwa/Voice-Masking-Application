@@ -3,7 +3,6 @@
     public sealed class BitCrusher
     {
         private int targetBits = 0;
-
         public int TargetBits { 
             get {
                 return targetBits;

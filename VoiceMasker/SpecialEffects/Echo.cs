@@ -25,11 +25,7 @@ namespace VoiceMasker.SpecialEffects
         /// <param name="audioSpan">Samples</param>
         public void Process(Span<float> audioSpan)
         {
-            if (FeedBack == 0.0f) 
-            {
-                return;
-            }
-            DelayIndex = 0;
+            if (FeedBack == 0.0f) {return;}
             for (int i = 0; i < audioSpan.Length; i++) 
             {
                 float delayedSample = delayBuffer[DelayIndex];
@@ -38,7 +34,7 @@ namespace VoiceMasker.SpecialEffects
                 delayBuffer[DelayIndex] = outputSample;
                 DelayIndex = (DelayIndex + 1) % BufferSize;
 
-                audioSpan[i] = outputSample;
+                audioSpan[i] = Math.Clamp(outputSample, -1.0f, 1.0f);
             }
         }
     }

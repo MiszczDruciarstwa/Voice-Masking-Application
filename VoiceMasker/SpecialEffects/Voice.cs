@@ -61,8 +61,7 @@ namespace VoiceMasker.SpecialEffects
         /// </summary>
         private float[] Sine_buffer;
         private int phaseIndex = 0;
-        public Tremolo(
-            )
+        public Tremolo()
         {
             this.Name = "Tremolo";
             Sine_buffer = new float[(int)(SampleRate / FMOD)];
@@ -98,16 +97,8 @@ namespace VoiceMasker.SpecialEffects
     public abstract class Voice
     {
         public string Name = "";
-        public virtual void Process(Span<float> audioSpan)
-        {
-
-        }
-
-        public override string ToString()
-        {
-            return Name;
-        }
-
+        public virtual void Process(Span<float> audioSpan){}
+        public override string ToString(){return Name;}
         public static Voice FromString(string name)
         {
             return name switch

@@ -17,7 +17,8 @@ namespace VoiceMasker
     {
         WasapiCapture waveIn;
         WasapiOut waveOut;
-        ZeroLatencyProvider waveProvider;
+
+        readonly ZeroLatencyProvider waveProvider;
 
         /// <summary>
         /// Current input device
@@ -36,6 +37,9 @@ namespace VoiceMasker
 
         readonly WaveFormat InputFormat = WaveFormat.CreateIeeeFloatWaveFormat(48000, 1);
 
+        /// <summary>
+        /// FFT frame size
+        /// </summary>
         private const int FFTFrameSize = 1024;
 
         public readonly SmbPitchShifter pitchShifter = new(FFTFrameSize);
@@ -103,7 +107,7 @@ namespace VoiceMasker
             };
             waveIn.DataAvailable += OnAudioDataAvailable;
 
-            waveProvider = new(waveIn.WaveFormat);
+            waveProvider = new(waveIn.WaveFormat); 
             if(Virtual_Cable == null)
             {
                 waveOut = new WasapiOut(OutputDevice,
@@ -302,6 +306,9 @@ namespace VoiceMasker
             isMasking = true;
         }
 
+        /// <summary>
+        /// Stops masking
+        /// </summary>
         public void Stop()
         {
             waveIn.StopRecording();

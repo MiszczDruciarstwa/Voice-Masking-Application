@@ -14,9 +14,9 @@ namespace VoiceMasker.SpecialEffects
         private int delayIndex;
         private float lastLowPassOutput;
 
-        public float Mix { get; set; } = 0.0f;       // 0.0 (dry), 1.0 (wet)
-        public float Decay { get; set; } = 0.0f;     // feedback
-        public float Damping { get; set; } = 0.0f; // damping 
+        public float Mix { get; set; } = 0.0f;
+        public float Decay { get; set; } = 0.0f;
+        public float Damping { get; set; } = 0.0f;
         public Reverb(int delayMilliseconds = 80, int sampleRate = 48000)
         {
             int bufferSize = (int)(sampleRate * (delayMilliseconds / 1000.0f));
@@ -38,16 +38,12 @@ namespace VoiceMasker.SpecialEffects
                 float inputSample = audioSpan[currentOffset];
 
                 float delayedSample = delayBuffer[delayIndex];
-
                 float filteredDelayed = delayedSample * (1 - Damping) + lastLowPassOutput * Damping;
                 lastLowPassOutput = filteredDelayed;
 
                 float mixToDelay = inputSample + (filteredDelayed * Decay);
-
                 delayBuffer[delayIndex] = Math.Clamp(mixToDelay, -1.0f, 1.0f);
-
                 delayIndex = (delayIndex + 1) % delayBuffer.Length;
-
                 audioSpan[currentOffset] = (inputSample * (1.0f - Mix)) + (delayedSample * Mix);
             }
         }
