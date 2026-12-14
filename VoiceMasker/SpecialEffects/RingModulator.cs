@@ -17,6 +17,9 @@ namespace VoiceMasker.SpecialEffects
         {
             SampleRate = samplerate;
         }
+
+        private const double TwoPi = 2.0 * Math.PI;
+
         /// <summary>
         /// Performs ring modulation
         /// </summary>
@@ -36,13 +39,13 @@ namespace VoiceMasker.SpecialEffects
                 currentCarrierFreq += (TargetCarrierFreq - currentCarrierFreq) * 0.005;
 
                 double carrier = Math.Sin(phase);
-                phase += (2.0 * Math.PI * currentCarrierFreq) / SampleRate;
-                if (phase > 2.0 * Math.PI) phase -= 2.0 * Math.PI;
+                phase += (TwoPi * currentCarrierFreq) / SampleRate;
+                if (phase > TwoPi) phase -= TwoPi;
 
                 float modulatedSample = (float)(inputSample * carrier);
 
-                v0 = (0.7f * v0) + (0.3f * modulatedSample);
-                v1 = (0.8f * v1) + (0.2f * (v0 - v1));
+                v0 = (0.7f * v0) + (0.3f * modulatedSample); // Low-Pass
+                v1 = (0.8f * v1) + (0.2f * (v0 - v1)); // High-Pass
 
                 buffer[i] = v1 * 1.5f; // Small output gain
             }
