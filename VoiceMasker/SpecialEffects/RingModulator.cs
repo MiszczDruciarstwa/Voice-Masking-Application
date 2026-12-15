@@ -9,7 +9,7 @@ namespace VoiceMasker.SpecialEffects
     public sealed class RingModulator
     {
         private double phase = 0.0;
-        private double currentCarrierFreq = 100.0;
+        private double currentCarrierFreq = 0.0;
         public double TargetCarrierFreq = 0.0;
         public int SampleRate;
         private float v0 = 0f, v1 = 0f;

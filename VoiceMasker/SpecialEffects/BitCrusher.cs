@@ -23,37 +23,29 @@
             I = 0;
         }
 
-        private float CalculateSteps()
-        {
-            return MathF.Pow(2, targetBits - 1);
-        }
-
         public void Apply(Span<float> audioSpan)
         {
-            if(targetBits == 0)
+            if (targetBits == 0 || targetBits >= 16)
             {
                 return;
             }
 
-            for(int i = 0; i < audioSpan.Length; i++) 
+            for (int i = 0; i < audioSpan.Length; i++)
             {
-                float output = audioSpan[i];
-                // Downsampling
-                if (I % sampleHoldFactor != 0 && I > 0)
+                if (I == 0)
                 {
-                    output = lastCrushedSample;
+                    // quantization
+                    float quantized = MathF.Round(audioSpan[i] * steps) / steps;
+                    lastCrushedSample = Math.Clamp(quantized, -1.0f, 1.0f);
                 }
-
-                // Quantization
-                if (targetBits < 16)
-                {
-                    output = MathF.Round(output * steps) / steps;
-                }
-
-                lastCrushedSample = output;
-                I++;
-                audioSpan[i] = output;
+                audioSpan[i] = lastCrushedSample;
+                I = (I + 1) % sampleHoldFactor;
             }
+        }
+
+        private float CalculateSteps()
+        {
+            return MathF.Pow(2, targetBits - 1);
         }
     }
 }
