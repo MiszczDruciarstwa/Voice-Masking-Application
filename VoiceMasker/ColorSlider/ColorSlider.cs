@@ -1811,11 +1811,9 @@ namespace ColorSlider
                     }
                 }
 
-                if (_smallChange > 0)
-                {
-                    decimal nbdiv = Math.Round(_trackerValue / _smallChange);
-                    _trackerValue = nbdiv * _smallChange;
-                }
+                // Number of divisions
+                decimal nbdiv = Math.Round(_trackerValue / _smallChange);
+                _trackerValue = nbdiv * _smallChange;
 
                 if (_trackerValue <= _minimum)
                 {

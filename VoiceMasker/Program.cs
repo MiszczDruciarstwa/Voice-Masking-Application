@@ -12,7 +12,7 @@ namespace VoiceMasker
 
     // Naudio 2.3.0
     // https://github.com/naudio/NAudio
-    // 18.10.2026
+    // 6.10.2026
 
     // Color Slider
     // https://github.com/fabricelacharme/ColorSlider
