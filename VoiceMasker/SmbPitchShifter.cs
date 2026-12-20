@@ -264,8 +264,8 @@ namespace VoiceMasker
         private double lfoPhase2 = Random.Shared.NextDouble() * 2.0 * Math.PI;
         private double GetWarpPower(double baseWarp, double frameTimeSeconds)
         {
-            lfoPhase1 += 2.0 * Math.PI * 0.37 * frameTimeSeconds;
-            lfoPhase2 += 2.0 * Math.PI * 0.83 * frameTimeSeconds;
+            lfoPhase1 += 2.0 * Math.PI * (0.2 + Random.Shared.NextDouble() * 0.4) * frameTimeSeconds;
+            lfoPhase2 += 2.0 * Math.PI * (0.6 + Random.Shared.NextDouble() * 0.7) * frameTimeSeconds;
 
             // LFO phase wrapping
             if (lfoPhase1 > 2.0 * Math.PI) lfoPhase1 -= 2.0 * Math.PI;
@@ -277,7 +277,6 @@ namespace VoiceMasker
 
             return baseWarp + (organicNoise * modulationDepth);
         }
-
 
         /// <summary>
         /// Performs timbre shift
