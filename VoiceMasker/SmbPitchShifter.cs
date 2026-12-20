@@ -12,7 +12,7 @@ namespace VoiceMasker
 {
     public sealed class SmbPitchShifter
     {
-        private const int MAX_FRAME_LENGTH = 16000;
+        private const int MAX_FRAME_LENGTH = 8192;
 
         /// <summary>
         /// Temporary input buffer
@@ -87,8 +87,10 @@ namespace VoiceMasker
             }
 
             tempMagnBuffer = new float[fftFrameSize/2 + 1];
+            hopTimeSeconds = (double)(FFTFrameSize / 8) / 48000;
         }
-#pragma warning restore
+        #pragma warning restore
+
         /// <summary>
         /// Changes pitch of samples
         /// </summary>
@@ -106,19 +108,15 @@ namespace VoiceMasker
             long i, k;
             long fftFrameSize = FFTFrameSize;
 
-            //Half of frame size
-            long fftFrameSize2 = fftFrameSize / 2;
-
-            // Step size
-            long stepSize = fftFrameSize / osamp;
+            long fftFrameSize2 = fftFrameSize / 2; //Half of frame size
+            long stepSize = fftFrameSize / osamp; // Step size
 
             // Frequency per bin
             double freqPerBin = sampleRate / (double)fftFrameSize;
             double expct = 2.0 * Math.PI * (double)stepSize /
                 (double)fftFrameSize;
 
-            // latency in samples
-            long inFifoLatency = fftFrameSize - stepSize;
+            long inFifoLatency = fftFrameSize - stepSize; // latency in samples
 
             if (gRover == 0) gRover = inFifoLatency;
 
@@ -217,9 +215,10 @@ namespace VoiceMasker
         /// Timbre shift factor
         /// </summary>
         public float timbreShift = 0.0f;
+        private double hopTimeSeconds = 0;
 
         /// <summary>
-        /// Shifts formants and changes timbre
+        /// Shifts formants
         /// </summary>
         /// <param name="fftFrameSize2">Half of frame size</param>
         /// <param name="formantShift">Formant shift factor</param>
@@ -228,7 +227,7 @@ namespace VoiceMasker
             Array.Copy(gAnaMagn, tempMagnBuffer, (int)(fftFrameSize2 + 1));
             Array.Clear(gAnaMagn, 0, (int)(fftFrameSize2 + 1));
 
-            double warpPower = 0.95;
+            double warpPower = GetWarpPower(0.9, hopTimeSeconds);
 
             for (long k = 0; k <= fftFrameSize2; k++)
             {
@@ -260,6 +259,25 @@ namespace VoiceMasker
                 }
             }
         }
+
+        private double lfoPhase1 = Random.Shared.NextDouble() * 2.0 * Math.PI;
+        private double lfoPhase2 = Random.Shared.NextDouble() * 2.0 * Math.PI;
+        private double GetWarpPower(double baseWarp, double frameTimeSeconds)
+        {
+            lfoPhase1 += 2.0 * Math.PI * 0.37 * frameTimeSeconds;
+            lfoPhase2 += 2.0 * Math.PI * 0.83 * frameTimeSeconds;
+
+            // LFO phase wrapping
+            if (lfoPhase1 > 2.0 * Math.PI) lfoPhase1 -= 2.0 * Math.PI;
+            if (lfoPhase2 > 2.0 * Math.PI) lfoPhase2 -= 2.0 * Math.PI;
+
+            double organicNoise = (Math.Sin(lfoPhase1) * 0.6) + (Math.Sin(lfoPhase2) * 0.4);
+
+            double modulationDepth = 0.045;
+
+            return baseWarp + (organicNoise * modulationDepth);
+        }
+
 
         /// <summary>
         /// Performs timbre shift
