@@ -87,7 +87,7 @@ namespace VoiceMasker
             }
 
             tempMagnBuffer = new float[fftFrameSize/2 + 1];
-            hopTimeSeconds = (double)(FFTFrameSize / 8) / 48000;
+            hopTime = (double)(FFTFrameSize / 8) / 48000;
         }
         #pragma warning restore
 
@@ -130,8 +130,7 @@ namespace VoiceMasker
                 // Checks if we have enough data
                 if (gRover < fftFrameSize)
                 {
-                    // In case we don't have enough data.
-                    continue;
+                    continue; // In case we don't have enough data.
                 }
 
                 gRover = inFifoLatency;
@@ -145,11 +144,8 @@ namespace VoiceMasker
                 }
 
                 ShortTimeFourierTransform(gFFTworksp, fftFrameSize, -1);
-
                 Analysis(fftFrameSize2, freqPerBin, osamp, expct);
-
                 SmoothPitch(pitchShift, fftFrameSize2);
-
                 ShiftFormants(fftFrameSize2, formantShift);
 
                 if (Math.Abs(timbreShift) > 0.01f)
@@ -162,10 +158,8 @@ namespace VoiceMasker
                 Array.Clear(gSynFreq, 0, (int)fftFrameSize);
 
                 PitchShiftInternal(fftFrameSize2);
-
                 Synthesis(fftFrameSize2, freqPerBin, osamp, expct);
-
-                //
+                // Nyquist frequency
                 for (k = fftFrameSize + 2; k < 2 * fftFrameSize; k++)
                     gFFTworksp[k] = 0.0F;
 
@@ -215,7 +209,11 @@ namespace VoiceMasker
         /// Timbre shift factor
         /// </summary>
         public float timbreShift = 0.0f;
-        private double hopTimeSeconds = 0;
+
+        /// <summary>
+        /// (FFTFrameSize / 8) / 48000
+        /// </summary>
+        private double hopTime = 0;
 
         /// <summary>
         /// Shifts formants
@@ -227,7 +225,7 @@ namespace VoiceMasker
             Array.Copy(gAnaMagn, tempMagnBuffer, (int)(fftFrameSize2 + 1));
             Array.Clear(gAnaMagn, 0, (int)(fftFrameSize2 + 1));
 
-            double warpPower = GetWarpPower(0.9, hopTimeSeconds);
+            double warpPower = GetWarpPower(0.9, hopTime);
 
             for (long k = 0; k <= fftFrameSize2; k++)
             {
@@ -237,8 +235,7 @@ namespace VoiceMasker
                 // Normalizes frequency into 0.0-1.0 range
                 double normalizedBin = (double)k / fftFrameSize2;
 
-                // mcadams warp
-                // target bin
+                // mcadams warp, target bin
                 double targetBin = Math.Pow(normalizedBin, warpPower)
                     * fftFrameSize2 * formantShift;
 
@@ -262,20 +259,22 @@ namespace VoiceMasker
 
         private double lfoPhase1 = Random.Shared.NextDouble() * 2.0 * Math.PI;
         private double lfoPhase2 = Random.Shared.NextDouble() * 2.0 * Math.PI;
-        private double GetWarpPower(double baseWarp, double frameTimeSeconds)
+        private const double TwoPi = 2.0 * Math.PI;
+
+        private double GetWarpPower(double baseWarp, double frameTime)
         {
-            lfoPhase1 += 2.0 * Math.PI * (0.2 + Random.Shared.NextDouble() * 0.4) * frameTimeSeconds;
-            lfoPhase2 += 2.0 * Math.PI * (0.6 + Random.Shared.NextDouble() * 0.7) * frameTimeSeconds;
+            lfoPhase1 += TwoPi * (0.2 + Random.Shared.NextDouble() * 0.4) * frameTime;
+            lfoPhase2 += TwoPi * (0.6 + Random.Shared.NextDouble() * 0.7) * frameTime;
 
             // LFO phase wrapping
-            if (lfoPhase1 > 2.0 * Math.PI) lfoPhase1 -= 2.0 * Math.PI;
-            if (lfoPhase2 > 2.0 * Math.PI) lfoPhase2 -= 2.0 * Math.PI;
+            if (lfoPhase1 > TwoPi) lfoPhase1 -= TwoPi;
+            if (lfoPhase2 > TwoPi) lfoPhase2 -= TwoPi;
 
-            double organicNoise = (Math.Sin(lfoPhase1) * 0.6) + (Math.Sin(lfoPhase2) * 0.4);
+            double noise = (Math.Sin(lfoPhase1) * 0.6) + (Math.Sin(lfoPhase2) * 0.4);
 
             double modulationDepth = 0.045;
 
-            return baseWarp + (organicNoise * modulationDepth);
+            return baseWarp + (noise * modulationDepth);
         }
 
         /// <summary>
