@@ -67,7 +67,7 @@ namespace VoiceMasker
         /// </summary>
         private long gRover = 0;
 
-        private float _smoothPitch = 1.0f;
+        private float smoothPitch = 1.0f;
         private readonly Random phaseRand = new Random();
         
         /// <summary>
@@ -145,7 +145,7 @@ namespace VoiceMasker
 
                 ShortTimeFourierTransform(gFFTworksp, fftFrameSize, -1);
                 Analysis(fftFrameSize2, freqPerBin, osamp, expct);
-                SmoothPitch(pitchShift, fftFrameSize2);
+                SmoothPitch(pitchShift);
                 ShiftFormants(fftFrameSize2, formantShift);
 
                 if (Math.Abs(timbreShift) > 0.01f)
@@ -195,20 +195,16 @@ namespace VoiceMasker
             long index;
             for (long k = 0; k <= fftFrameSize2; k++)
             {
-                index = (long)(k * _smoothPitch);
+                index = (long)(k * smoothPitch);
 
                 if (index <= fftFrameSize2)
                 {
                     gSynMagn[index] += gAnaMagn[k];
-                    gSynFreq[index] = gAnaFreq[k] * _smoothPitch;
+                    gSynFreq[index] = gAnaFreq[k] * smoothPitch;
                 }
             }
         }
 
-        /// <summary>
-        /// Timbre shift factor
-        /// </summary>
-        public float timbreShift = 0.0f;
 
         /// <summary>
         /// (FFTFrameSize / 8) / 48000
@@ -226,7 +222,6 @@ namespace VoiceMasker
             Array.Clear(gAnaMagn, 0, (int)(fftFrameSize2 + 1));
 
             double warpPower = GetWarpPower(0.9, hopTime);
-
             for (long k = 0; k <= fftFrameSize2; k++)
             {
                 float magnitude = tempMagnBuffer[k];
@@ -276,6 +271,11 @@ namespace VoiceMasker
 
             return baseWarp + (noise * modulationDepth);
         }
+
+        /// <summary>
+        /// Timbre shift factor
+        /// </summary>
+        public float timbreShift = 0.0f;
 
         /// <summary>
         /// Performs timbre shift
@@ -379,7 +379,7 @@ namespace VoiceMasker
                 gSumPhase[k] = (float)phase;
                 
                 // adds jittering when pitch < 0.95
-                if (_smoothPitch < 0.95f && magn > 0.005)
+                if (smoothPitch < 0.95f && magn > 0.005)
                 {
                     double jitter = (phaseRand.NextDouble() * 2.0 - 1.0) * 0.12;
                     phase += jitter;
@@ -391,31 +391,14 @@ namespace VoiceMasker
         }
 
         /// <summary>
-        /// Smooths out the pitch. Detects letters like "s"
+        /// Smooths out the pitch.
         /// </summary>
         /// <param name="pitchShift">Pitch shift factor</param>
-        /// <param name="fftFrameSize2">Half of frame size</param>
-        private void SmoothPitch(float pitchShift, long fftFrameSize2)
+        private void SmoothPitch(float pitchShift)
         {
-            // Noise detection
-            double lowEnergy = 0;
-            double highEnergy = 0;
-
-            for (long k = 0; k <= fftFrameSize2; k++)
-            {
-                if (k < fftFrameSize2 / 6)
-                    lowEnergy += gAnaMagn[k];
-                else if (k > fftFrameSize2 / 2)
-                    highEnergy += gAnaMagn[k];
-            }
-
+            if (smoothPitch == pitchShift) return;
             float targetPitch = pitchShift;
-            if (highEnergy > lowEnergy * 1.5 && pitchShift < 1.0f)
-            {
-                targetPitch = 1.0f;
-            }
-
-            _smoothPitch = (_smoothPitch * 0.8f) + (targetPitch * 0.2f);
+            smoothPitch = (smoothPitch * 0.8f) + (targetPitch * 0.2f);
         }
 
         /// <summary>
