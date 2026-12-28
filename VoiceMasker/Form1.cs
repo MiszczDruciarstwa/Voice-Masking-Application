@@ -15,23 +15,11 @@ namespace VoiceMasker
 {
     public partial class Form1 : Form
     {
-        [ExperimentalAttribute("LightDarkModeSwitch")]
-        private bool DarkMode { get; set; }
-
         private const int DeviceButtonWidth = 380;
         public Form1()
         {
-            DarkMode = true;
             this.Width = LowestSize.Width;
             InitializeComponent();
-            if (!DarkMode)
-            {
-                this.BackColor = Color.FromArgb(243, 243, 243);
-                Settings_Background = Color.FromArgb(232, 236, 242);
-                Font_Color = Color.FromArgb(28, 28, 30);                  
-                Button_MouseHoverColor = Color.FromArgb(0, 103, 192);     
-                MicrophoneTestColor = Color.FromArgb(216, 59, 1);
-            }
             
             #region Presets Directory
             // Checks if preset directory exists
