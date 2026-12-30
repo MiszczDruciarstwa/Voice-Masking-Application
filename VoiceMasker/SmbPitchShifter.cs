@@ -252,14 +252,19 @@ namespace VoiceMasker
             }
         }
 
-        private double lfoPhase1 = Random.Shared.NextDouble() * 2.0 * Math.PI;
-        private double lfoPhase2 = Random.Shared.NextDouble() * 2.0 * Math.PI;
+        private static double NextDouble()
+        {
+            return System.Security.Cryptography.RandomNumberGenerator.GetInt32(int.MaxValue) / (double)int.MaxValue;
+        }
+
+        private double lfoPhase1 = NextDouble() * TwoPi;
+        private double lfoPhase2 = NextDouble() * TwoPi;
         private const double TwoPi = 2.0 * Math.PI;
 
         private double GetWarpPower(double baseWarp, double frameTime)
         {
-            lfoPhase1 += TwoPi * (0.2 + Random.Shared.NextDouble() * 0.4) * frameTime;
-            lfoPhase2 += TwoPi * (0.6 + Random.Shared.NextDouble() * 0.7) * frameTime;
+            lfoPhase1 += TwoPi * (0.2 + NextDouble() * 0.4) * frameTime;
+            lfoPhase2 += TwoPi * (0.6 + NextDouble() * 0.7) * frameTime;
 
             // LFO phase wrapping
             if (lfoPhase1 > TwoPi) lfoPhase1 -= TwoPi;
