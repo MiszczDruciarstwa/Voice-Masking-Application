@@ -45,6 +45,7 @@ namespace VoiceMasker
         {
             if (!File.Exists(Settings_InputDevicePath)) 
             {
+                SetDefaultInput();
                 return;
             }
             string deviceName = File.ReadAllText(Settings_InputDevicePath);
@@ -63,7 +64,6 @@ namespace VoiceMasker
                     return;
                 }
             }
-
             SetDefaultInput();
         }
 
@@ -92,6 +92,7 @@ namespace VoiceMasker
         {
             if (!File.Exists(Settings_OutputDevicePath))
             {
+                SetDefaultOutput();
                 return;
             }
             string deviceName = File.ReadAllText(Settings_OutputDevicePath);
@@ -110,7 +111,6 @@ namespace VoiceMasker
                     return;
                 }
             }
-
             SetDefaultOutput();
         }
 
