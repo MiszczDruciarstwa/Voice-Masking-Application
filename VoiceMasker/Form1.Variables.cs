@@ -12,10 +12,21 @@ namespace VoiceMasker
     public partial class Form1
     {
         #region Constants
+
+        /// <summary>
+        /// Path to appdata folder
+        /// </summary>
+        public static readonly string AppdataPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Voice Masking Application");
+
         /// <summary>
         /// Path to presets folder
         /// </summary>
-        public static readonly string PresetFolderPath = "Presets";
+        public static readonly string PresetFolderPath = Path.Combine(AppdataPath,"Presets");
+
+        /// <summary>
+        /// Settings folder path
+        /// </summary>
+        public static readonly string SettingsFolderPath = Path.Combine(AppdataPath, "Settings");
 
         private const decimal Pitch_MAX = 2m;
         private const decimal Pitch_MIN = 0.5m;

@@ -12,11 +12,6 @@ namespace VoiceMasker
     public partial class Form1
     {
         /// <summary>
-        /// Settings folder path
-        /// </summary>
-        public static readonly string SettingsFolderPath = "Settings";
-
-        /// <summary>
         /// Input device setting path
         /// </summary>
         public readonly string Settings_InputDevicePath = Path.Combine(

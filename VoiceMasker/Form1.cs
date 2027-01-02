@@ -18,6 +18,10 @@ namespace VoiceMasker
         private const int DeviceButtonWidth = 380;
         public Form1()
         {
+            if (!Directory.Exists(AppdataPath))
+            {
+                Directory.CreateDirectory(AppdataPath);
+            }
             this.Width = LowestSize.Width;
             InitializeComponent();
             
