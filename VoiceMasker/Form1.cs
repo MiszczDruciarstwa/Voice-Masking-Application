@@ -393,8 +393,9 @@ namespace VoiceMasker
                 Font = new Font(Font_Name, 12)
             });
 
-            EchoFeedBackSlider = CreateSlider(0m, 1m, 0.02m);
-
+            EchoFeedBackSlider = CreateSlider(0m, 0.96m, 0.02m);
+            EchoFeedBackSlider.ScaleDivisions = Convert.ToInt32(0.96m / 0.02m / 6);
+            EchoFeedBackSlider.ScaleSubDivisions = 6;
             EchoFeedBackSlider.ValueChanged += (s, e) => {
                 voiceMasker.effectEngine.SetEcho_Feedback(
                     (float)EchoFeedBackSlider.Value);
@@ -440,7 +441,9 @@ namespace VoiceMasker
                 Font = new Font(Font_Name, 12)
             });
 
-            ReverbDecaySlider = CreateSlider(0m, 1m, 0.02m);
+            ReverbDecaySlider = CreateSlider(0m, 0.96m, 0.02m);
+            ReverbDecaySlider.ScaleDivisions = Convert.ToInt32(0.96m/0.02m/6);
+            ReverbDecaySlider.ScaleSubDivisions = 6;
 
             ReverbDecaySlider.ValueChanged += (s, e) => {
                 voiceMasker.effectEngine.SetReverb_Decay(
